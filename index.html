@@ -726,7 +726,7 @@ var msg=document.getElementById('feedbackMsg');
 if(!name||!contact||!message){msg.textContent='請填寫姓名、電話／Email 與意見內容。';msg.classList.add('show');return;}
 var subject=''+shop+'・'+name;
 var body='姓名：'+name+'\n電話／Email：'+contact+'\n分店：'+shop+'\n\n意見內容：\n'+message;
-window.location.href='mailto:'+FEEDBACK_EMAIL+'?cc=amylin0611@gmail.com&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+window.location.href='mailto:'+FEEDBACK_EMAIL+'?cc=amylin0611@gmail.com,hkstoretw@gmail.com&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 msg.textContent=FEEDBACK_EMAIL
 ? '已為您開啟郵件 App，內容已自動帶入，按下寄送即可。謝謝您的意見！'
 : '已為您開啟郵件 App 並帶入內容。收件信箱設定完成後，即可直接寄送；目前也可以先透過 IG／FB 或電話與我們聯繫。';
@@ -742,7 +742,7 @@ var msg=document.getElementById('reserveMsg');
 if(!shop||!date||!time||!people||!name||!phone){msg.textContent='請填寫分店、日期、時間、人數、姓名與電話。';msg.classList.add('show');return;}
 var subject='官網訂位申請';
 var body='分店：'+shop+'\n日期：'+date+'\n時間：'+time+'\n人數：'+people+'\n姓名：'+name+'\n電話：'+phone+'\n備註：'+(note||'無');
-window.location.href='mailto:'+FEEDBACK_EMAIL+'?cc=amylin0611@gmail.com&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+window.location.href='mailto:'+FEEDBACK_EMAIL+'?cc=amylin0611@gmail.com,hkstoretw@gmail.com&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 msg.textContent='已為您開啟郵件 App，內容已自動帶入，按下寄送即可。送出後我們會電話確認，確認後才算訂位成功。';
 msg.classList.add('show');
 });
