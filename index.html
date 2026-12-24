@@ -628,7 +628,7 @@ footer p{margin:10px 0 0;line-height:1.9;font-size:16px}
 
 
 <section id="reserve" style="padding-bottom:10px">
-<div class="sec-head"><span class="seal">位</span><h2>訂位申請</h2><div class="rule">◆</div><p>這是「訂位申請」，不是即時訂位系統——不會自動擋額滿或重複訂位，最後還是要人工確認。送出後我們會電話確認，確認後才算訂位成功。</p></div>
+<div class="sec-head"><span class="seal">位</span><h2>訂位申請</h2><div class="rule">◆</div><p>這是「訂位申請」，不是即時訂位系統——不會自動擋額滿或重複訂位，最後還是要人工確認。送出後我們會以 MAIL 回覆確認，確認後才算訂位成功。</p></div>
 <p class="holiday-notice" style="background:#c8102e;color:#fff;padding:10px 14px;border-radius:8px;font-weight:700;margin:0 0 14px">除夕（2/5）初一（2/6）店休｜歡迎年貨、年菜預購，1/20前預購滿6000元享9折優惠</p><form class="feedback" id="reserveForm">
 <label>分店
 <select name="shop" required>
@@ -646,7 +646,7 @@ footer p{margin:10px 0 0;line-height:1.9;font-size:16px}
 <label>電話<input name="phone" type="tel" autocomplete="tel" placeholder="方便我們電話確認" required></label>
 <label>備註<textarea name="note" placeholder="例如：靠窗、兒童椅、慶生…（可留空）"></textarea></label>
 <button class="btn primary submit" type="submit">送出訂位申請</button>
-<p class="hint">這是「訂位申請」，不是即時訂位系統——不會自動擋額滿或重複訂位，最後還是要人工確認。送出後我們會電話確認，確認後才算訂位成功。按下送出後，將開啟您的郵件 App，內容會自動帶入，確認後寄出即可。</p>
+<p class="hint">這是「訂位申請」，不是即時訂位系統——不會自動擋額滿或重複訂位，最後還是要人工確認。送出後我們會以 MAIL 回覆確認，確認後才算訂位成功。按下送出後，將開啟您的郵件 App，內容會自動帶入，確認後寄出即可。</p>
 <div class="msg" id="reserveMsg" role="status"></div>
 </form>
 </section>
@@ -742,7 +742,7 @@ if(!shop||!date||!time||!people||!name||!phone){msg.textContent='請填寫分店
 var subject='官網訂位申請';
 var body='分店：'+shop+'\n日期：'+date+'\n時間：'+time+'\n人數：'+people+'\n姓名：'+name+'\n電話：'+phone+'\n備註：'+(note||'無');
 window.location.href='mailto:'+FEEDBACK_EMAIL+'?cc=amylin0611@gmail.com,hkstoretw@gmail.com&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-msg.textContent='已為您開啟郵件 App，內容已自動帶入，按下寄送即可。送出後我們會電話確認，確認後才算訂位成功。';
+msg.textContent='已為您開啟郵件 App，內容已自動帶入，按下寄送即可。送出後我們會以 MAIL 回覆確認，確認後才算訂位成功。';
 msg.classList.add('show');
 });
 
