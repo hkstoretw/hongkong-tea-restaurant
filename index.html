@@ -646,6 +646,7 @@ footer p{margin:10px 0 0;line-height:1.9;font-size:16px}
 <label>姓名<input name="name" type="text" autocomplete="name" placeholder="請輸入姓名" required></label>
 </div>
 <label>電話<input name="phone" type="tel" autocomplete="tel" placeholder="方便我們電話確認" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" placeholder="確認信會寄到這裡" required></label>
 <label>備註<textarea name="note" placeholder="兒童椅"></textarea></label>
 <button class="btn primary submit" type="submit">送出訂位申請</button>
 <p class="hint">1.此為訂位申請，請等待回覆信件確認.<br>2.訂位請提前一日，當日訂位，還請致電至各分店詢問，以確保是否需等候.<br>3.除夕（2/5）初一（2/6）店休</p>
@@ -738,14 +739,18 @@ msg.classList.add('show');
 document.getElementById('reserveForm').addEventListener('submit',function(e){
 e.preventDefault();
 var f=e.target;
-var shop=f.shop.value,date=f.date.value,time=f.time.value,people=f.people.value.trim(),name=f.name.value.trim(),phone=f.phone.value.trim(),note=f.note.value.trim();
+var shop=f.shop.value,date=f.date.value,time=f.time.value,people=f.people.value.trim(),name=f.name.value.trim(),phone=f.phone.value.trim(),email=f.email.value.trim(),note=f.note.value.trim();
 var msg=document.getElementById('reserveMsg');
-if(!shop||!date||!time||!people||!name||!phone){msg.textContent='請填寫分店、日期、時間、人數、姓名與電話。';msg.classList.add('show');return;}
-var subject='官網訂位申請';
-var body='分店：'+shop+'\n日期：'+date+'\n時間：'+time+'\n人數：'+people+'\n姓名：'+name+'\n電話：'+phone+'\n備註：'+(note||'無');
-window.location.href='mailto:'+FEEDBACK_EMAIL+'?cc=amylin0611@gmail.com,hkstoretw@gmail.com&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-msg.textContent='1.此為訂位申請，請等待回覆信件確認. 2.訂位請提前一日，當日訂位，還請致電至各分店詢問，以確保是否需等候. 3.除夕（2/5）初一（2/6）店休';
-msg.classList.add('show');
+if(!shop||!date||!time||!people||!name||!phone||!email){msg.textContent='請填寫分店、日期、時間、人數、姓名、電話與 Email。';msg.classList.add('show');return;}
+var btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='送出中…';
+fetch('https://formsubmit.co/ajax/f69a293bfb183632a11188ca43c9e715',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({'分店':shop,'日期':date,'時間':time,'人數':people,'姓名':name,'電話':phone,'email':email,'備註':note||'無','_subject':'官網訂位申請','_cc':'amylin0611@gmail.com,hkstoretw@gmail.com','_template':'table','_captcha':'false'})})
+.then(function(r){return r.json();})
+.then(function(d){
+if(d&&String(d.success)==='true'){f.reset();msg.textContent='已收到您的訂位申請，請等待回覆信件確認。';}
+else{msg.textContent='送出失敗，請再試一次，或直接致電分店訂位。';}
+msg.classList.add('show');btn.disabled=false;btn.textContent='送出訂位申請';
+})
+.catch(function(){msg.textContent='送出失敗，請再試一次，或直接致電分店訂位。';msg.classList.add('show');btn.disabled=false;btn.textContent='送出訂位申請';});
 });
 
 // 一鍵至頂：捲動超過 600px 後在右下半透明出現，點按回到頂部
