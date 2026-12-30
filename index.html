@@ -744,6 +744,8 @@ var f=e.target;
 var shop=f.shop.value,date=f.date.value,time=f.time.value,people=f.people.value.trim(),name=f.name.value.trim(),phone=f.phone.value.trim(),email=f.email.value.trim(),note=f.note.value.trim();
 var msg=document.getElementById('reserveMsg');
 if(!shop||!date||!time||!people||!name||!phone||!email){msg.textContent='請填寫分店、日期、時間、人數、姓名、電話與 Email。';msg.classList.add('show');return;}
+var _hm=time.split(':'),_h=parseInt(_hm[0],10),_m=parseInt(_hm[1],10);
+if(_h>=12&&_h<14&&_m!==0){msg.textContent='中午12點到2點前只能訂整點，請選 12:00 或 13:00。';msg.classList.add('show');return;}
 var btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='送出中…';
 fetch('https://formsubmit.co/ajax/f69a293bfb183632a11188ca43c9e715',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({'分店':shop,'日期':date,'時間':time,'人數':people,'姓名':name,'電話':phone,'email':email,'備註':note||'無','_subject':'官網訂位申請','_cc':'amylin0611@gmail.com,hkstoretw@gmail.com','_template':'table','_captcha':'false'})})
 .then(function(r){return r.json();})
