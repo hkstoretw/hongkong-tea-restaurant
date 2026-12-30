@@ -163,9 +163,11 @@ footer p{margin:10px 0 0;line-height:1.9;font-size:16px}
 .top-btn:active{transform:translateY(1px)}
 .top-btn .arrow{font-size:17px;line-height:1;color:var(--gold2)}
 @media(prefers-reduced-motion:reduce){.top-btn{transition:none;transform:none}}
+.marquee{background:#c8102e;color:#fff;overflow:hidden;white-space:nowrap;padding:8px 0;font-weight:700}.marquee-track{display:inline-block;padding-left:100%;animation:marquee-scroll 18s linear infinite}@keyframes marquee-scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 </style>
 </head>
 <body>
+<div class="marquee" aria-label="公告"><span class="marquee-track">除夕（2/5）初一（2/6）店休｜歡迎年貨、年菜預購!! 1/20前預購者，享各種優惠哦!快向各分店洽詢!</span></div>
 <nav aria-label="主選單"><div class="wrap">
 <a class="brand" href="#top">香港茶水攤<small>HONG KONG TEA RESTAURANT</small></a>
 <a class="link" href="#about">店家介紹</a><a class="link" href="#signature">招牌推薦</a><a class="link" href="#photos">照片精選</a><a class="link" href="#menu">菜單分類</a><a class="link" href="#event">特別活動</a><a class="link" href="#shops">分店資訊</a><a class="link" href="#order">訂購聯絡</a><a class="link" href="#reserve">訂位申請</a><a class="link" href="#feedback">意見回饋</a>
@@ -631,7 +633,7 @@ footer p{margin:10px 0 0;line-height:1.9;font-size:16px}
 
 <section id="reserve" style="padding-bottom:10px">
 <div class="sec-head"><span class="seal">位</span><h2>訂位申請</h2><div class="rule">◆</div><p>1.此為訂位申請，請等待回覆信件確認.<br>2.訂位請提前一日，當日訂位，還請致電至各分店詢問，以確保是否需等候.<br>3.除夕（2/5）初一（2/6）店休</p></div>
-<p class="holiday-notice" style="background:#c8102e;color:#fff;padding:10px 14px;border-radius:8px;font-weight:700;margin:0 0 14px">除夕（2/5）初一（2/6）店休｜歡迎年貨、年菜預購，1/20前預購滿6000元享9折優惠</p><form class="feedback" id="reserveForm">
+<p class="holiday-notice" style="background:#c8102e;color:#fff;padding:10px 14px;border-radius:8px;font-weight:700;margin:0 0 14px">除夕（2/5）初一（2/6）店休｜歡迎年貨、年菜預購!! 1/20前預購者，享各種優惠哦!快向各分店洽詢!</p><form class="feedback" id="reserveForm">
 <label>分店
 <select name="shop" required>
 <option>延吉創始店</option><option>敦南分店</option><option>南京旗艦店</option>
