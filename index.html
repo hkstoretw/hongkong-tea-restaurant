@@ -749,10 +749,10 @@ var _mins=_h*60+_m,_open=(shop==='延吉創始店')?690:660;
 if(_mins<_open){msg.textContent=(shop==='延吉創始店')?'延吉創始店 11:30 開店，請選 11:30 之後的時間。':'本分店 11:00 開店，請選 11:00 之後的時間。';msg.classList.add('show');return;}
 if(_h>=12&&_h<14&&_m!==0){msg.textContent='中午12點到2點前只能訂整點，請選 12:00 或 13:00。';msg.classList.add('show');return;}
 var btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='送出中…';
-fetch('https://formsubmit.co/ajax/f69a293bfb183632a11188ca43c9e715',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({'分店':shop,'日期':date,'時間':time,'人數':people,'姓名':name,'電話':phone,'email':email,'備註':note||'無','_subject':'官網訂位申請','_cc':'amylin0611@gmail.com,hkstoretw@gmail.com','_template':'table','_captcha':'false'})})
+fetch('https://sendm8.com/f/hkstoretw@muse.ai',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({'分店':shop,'日期':date,'時間':time,'人數':people,'姓名':name,'電話':phone,'email':email,'備註':note||'無','_subject':'官網訂位申請'})})
 .then(function(r){return r.json();})
 .then(function(d){
-if(d&&String(d.success)==='true'){f.reset();msg.textContent='已收到您的訂位申請，請等待回覆信件確認。';}
+if(d&&(d.ok===true||String(d.success)==='true')){f.reset();msg.textContent='已收到您的訂位申請，請等待回覆信件確認。';}
 else{msg.textContent='送出失敗，請再試一次，或直接致電分店訂位。';}
 msg.classList.add('show');btn.disabled=false;btn.textContent='送出訂位申請';
 })
